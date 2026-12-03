@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>원형 헤드램프 차량 정리</title>
+  <meta name="description" content="원형 헤드램프를 가진 국산·수입 차량을 사진과 함께 정리한 목록">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1 id="title">원형 헤드램프 차량 정리</h1>
+      <p class="sub">업데이트 <span id="updated"></span></p>
+      <ul id="summary" class="summary"></ul>
+      <nav class="filters" aria-label="필터">
+        <button data-filter="all" class="on">전체</button>
+        <button data-filter="현행">현행</button>
+        <button data-filter="단종">단종</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="groups"></main>
+
+  <footer class="wrap foot">
+    <section>
+      <h2>메모</h2>
+      <ul id="memo"></ul>
+    </section>
+    <section>
+      <h2>출처</h2>
+      <ul id="sources"></ul>
+    </section>
+    <p class="credit">차량 사진: Wikipedia / Wikimedia Commons (각 사진 클릭 시 원문 문서로 이동)</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

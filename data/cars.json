@@ -1,0 +1,60 @@
+{
+  "title": "원형 헤드램프 차량 정리",
+  "updated": "2026-12-03",
+  "summary": [
+    "현재 판매 중인 국산차 가운데 원형 헤드램프는 현대 캐스퍼 계열(가솔린·일렉트릭)이 사실상 유일함",
+    "2000년대에는 기아 오피러스, 벤츠 E클래스(W210·W211)처럼 원형·타원 4구 램프를 쓴 고급 세단이 유행했음",
+    "수입차 중 현행 원형 램프 모델은 MINI, 포르쉐 911, 지프 랭글러, 랜드로버 디펜더, 벤츠 G클래스 등 레트로·오프로드 성격의 차종에 몰려 있음"
+  ],
+  "groups": [
+    {
+      "id": "domestic-current",
+      "name": "국산 현행 모델",
+      "note": "현대 캐스퍼 계열 두 모델뿐임. 레이, 셀토스, 아반떼, 무쏘 등 최근 국산 신차는 대부분 수직형·일자형 램프를 씀."
+    },
+    {
+      "id": "domestic-discontinued",
+      "name": "국산 단종 모델",
+      "note": "고급 세단은 4구 트윈, 소형·오프로드 차는 원형 2구가 많았음. 연식은 대략적인 값임."
+    },
+    {
+      "id": "import",
+      "name": "수입 모델",
+      "note": "현행 모델은 레트로·오프로드 차종이 대부분이고, 단종 모델은 2000년대 고급 세단이 많음. 벤츠 세단은 엄밀히 말하면 원형보다 타원에 가까움."
+    }
+  ],
+  "cars": [
+    { "group": "domestic-current", "name": "현대 캐스퍼 일렉트릭", "alias": "해외명 인스터", "years": "2024~", "lamp": "원형 DRL, 4분할 면발광 + 픽셀 LED 방향지시등", "status": "현행", "wiki": "Hyundai_Inster", "link": "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000156814" },
+    { "group": "domestic-current", "name": "현대 캐스퍼 / 더 뉴 캐스퍼", "years": "2021~", "lamp": "아래 원형 LED 램프 + 위 방향지시등 분리 배치", "status": "현행", "wiki": "Hyundai_Casper", "link": "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000002065" },
+
+    { "group": "domestic-discontinued", "name": "기아 오피러스", "years": "2003~2012", "lamp": "4구 원형 트윈", "status": "단종", "wiki": "Kia_Opirus" },
+    { "group": "domestic-discontinued", "name": "대우 마티즈 (1·2세대)", "years": "1998~2005", "lamp": "둥근 헤드램프", "status": "단종", "wiki": "Daewoo_Matiz" },
+    { "group": "domestic-discontinued", "name": "쌍용 코란도 (2세대)", "years": "1996~2005", "lamp": "원형", "status": "단종", "wiki": "SsangYong_Korando" },
+    { "group": "domestic-discontinued", "name": "쌍용 칼리스타", "years": "1992~1994", "lamp": "원형", "status": "단종", "wiki": "SsangYong_Kallista" },
+
+    { "group": "import", "name": "MINI 전 라인업", "years": "2001~", "lamp": "원형", "status": "현행", "wiki": "Mini_Hatch" },
+    { "group": "import", "name": "포르쉐 911", "years": "계속", "lamp": "원형", "status": "현행", "wiki": "Porsche_911" },
+    { "group": "import", "name": "지프 랭글러", "years": "계속", "lamp": "원형", "status": "현행", "wiki": "Jeep_Wrangler" },
+    { "group": "import", "name": "벤츠 G클래스", "years": "계속", "lamp": "원형", "status": "현행", "wiki": "Mercedes-Benz_G-Class" },
+    { "group": "import", "name": "랜드로버 디펜더", "years": "2020~", "lamp": "원형", "status": "현행", "wiki": "Land_Rover_Defender_(L663)" },
+    { "group": "import", "name": "포드 브롱코", "years": "2021~", "lamp": "원형", "status": "현행", "wiki": "Ford_Bronco_(sixth_generation)" },
+    { "group": "import", "name": "피아트 500 / 500e", "years": "2007~", "lamp": "원형", "status": "현행", "wiki": "Fiat_500_(2007)" },
+    { "group": "import", "name": "스즈키 짐니", "years": "2018~", "lamp": "원형", "status": "현행", "note": "국내 정식 판매 없음", "wiki": "Suzuki_Jimny" },
+    { "group": "import", "name": "벤츠 E클래스 W211", "years": "2002~2009", "lamp": "4구 타원 트윈", "status": "단종", "wiki": "Mercedes-Benz_E-Class_(W211)" },
+    { "group": "import", "name": "벤츠 E클래스 W210", "years": "1995~2002", "lamp": "4구 타원", "status": "단종", "wiki": "Mercedes-Benz_E-Class_(W210)" },
+    { "group": "import", "name": "벤츠 S클래스 W220", "years": "1998~2005", "lamp": "타원", "status": "단종", "wiki": "Mercedes-Benz_S-Class_(W220)" },
+    { "group": "import", "name": "재규어 XJ (X350 이전)", "years": "~2009", "lamp": "4구 원형", "status": "단종", "wiki": "Jaguar_XJ_(X300)" },
+    { "group": "import", "name": "폭스바겐 비틀", "years": "~2019", "lamp": "원형", "status": "단종", "wiki": "Volkswagen_Beetle_(A5)" },
+    { "group": "import", "name": "혼다 e", "years": "2020~2024", "lamp": "원형", "status": "단종", "wiki": "Honda_e" }
+  ],
+  "memo": [
+    "단종 모델 연식은 출처를 따로 확인하지 않은 대략적인 값이라, 세대 구분이 조금 다를 수 있음",
+    "수입차의 국내 판매 여부와 트림은 시점마다 바뀌므로 구매를 고려한다면 딜러 확인이 필요함",
+    "사진은 위키백과(Wikimedia Commons) 대표 이미지를 불러온 것이라 세대가 다를 수 있음. images/ 폴더에 직접 사진을 넣고 image 필드로 지정하면 그 사진이 우선 표시됨"
+  ],
+  "sources": [
+    { "title": "캐스퍼 외장 공개 (현대자동차그룹)", "url": "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000002065" },
+    { "title": "캐스퍼 일렉트릭 소개 (현대자동차그룹)", "url": "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000156814" },
+    { "title": "캐스퍼 일렉트릭 vs 레이 EV (헤이딜러)", "url": "https://www.heydealer.com/blog/casper-electric-vs-ray-ev-design-size-comparison" }
+  ]
+}
