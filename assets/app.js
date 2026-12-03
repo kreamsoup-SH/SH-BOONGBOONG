@@ -27,38 +27,61 @@
     return img;
   }
 
-  async function wikiImage(title) {
-    for (const lang of ['en', 'ko']) {
-      try {
-        const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
-        if (!r.ok) continue;
-        const d = await r.json();
-        const t = d.thumbnail || d.originalimage;
-        if (t && t.source) {
-          // 썸네일 폭을 640px 정도로 키움
-          const src = t.source.replace(/\/(\d+)px-/, '/640px-');
-          return { src, page: d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page };
-        }
-      } catch (e) { /* 다음 시도 */ }
+  // Wikimedia 는 표준 썸네일 폭(250, 330, 500, 960, 1280 …)만 안정적으로 제공함.
+  // 임의 폭(예: 640px)은 거부될 수 있어 표준 폭만 씀.
+  const STD_WIDTH = 500;
+
+  // MediaWiki action API (CORS: origin=*) 로 대표 이미지 조회
+  async function actionApi(lang, title) {
+    const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1` +
+      `&prop=pageimages|info&inprop=url&piprop=thumbnail|original&pithumbsize=${STD_WIDTH}&titles=${encodeURIComponent(title)}`;
+    const r = await fetch(u);
+    if (!r.ok) return [];
+    const d = await r.json();
+    const pages = d.query && d.query.pages ? Object.values(d.query.pages) : [];
+    const out = [];
+    pages.forEach((p) => {
+      if (p.thumbnail && p.thumbnail.source) out.push({ src: p.thumbnail.source, page: p.fullurl });
+      if (p.original && p.original.source) out.push({ src: p.original.source, page: p.fullurl });
+    });
+    return out;
+  }
+
+  // REST summary API 로 대표 이미지 조회
+  async function restApi(lang, title) {
+    const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+    if (!r.ok) return [];
+    const d = await r.json();
+    const page = d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
+    const out = [];
+    if (d.thumbnail && d.thumbnail.source) out.push({ src: d.thumbnail.source, page });
+    if (d.originalimage && d.originalimage.source) out.push({ src: d.originalimage.source, page });
+    return out;
+  }
+
+  // 후보 이미지 URL 목록 (앞에서부터 시도)
+  async function wikiCandidates(title) {
+    const all = [];
+    for (const [fn, lang] of [[actionApi, 'en'], [restApi, 'en'], [actionApi, 'ko']]) {
+      try { all.push(...(await fn(lang, title))); } catch (e) { console.warn('[cars] wiki 조회 실패', lang, title, e); }
+      if (all.length) break;
     }
-    return null;
+    return all;
+  }
+
+  // 후보를 차례로 시도하고, 모두 실패하면 자리표시
+  function tryImages(box, car, list) {
+    if (!list.length) { placeholder(box, car); return; }
+    const [first, ...rest] = list;
+    const img = setImg(box, first.src, car.name, first.page);
+    img.onerror = () => { console.warn('[cars] 이미지 실패', first.src); tryImages(box, car, rest); };
   }
 
   async function loadPhoto(box, car) {
-    if (car.image) {
-      const img = setImg(box, car.image, car.name, car.imageCredit || null);
-      img.onerror = () => placeholder(box, car);
-      return;
-    }
-    if (car.wiki) {
-      const w = await wikiImage(car.wiki);
-      if (w) {
-        const img = setImg(box, w.src, car.name, w.page);
-        img.onerror = () => placeholder(box, car);
-        return;
-      }
-    }
-    placeholder(box, car);
+    const list = [];
+    if (car.image) list.push({ src: car.image, page: car.imageCredit || null });
+    if (car.wiki) list.push(...(await wikiCandidates(car.wiki)));
+    tryImages(box, car, list);
   }
 
   function card(car) {
